@@ -277,6 +277,21 @@ markers = [
 [tool.inline-snapshot]
 format-command = "ruff format --stdin-filename {filename}"
 
+[tool.uv]
+override-dependencies = [
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "anyio==4.9.0",
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "h11==0.14.0",
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "pyjwt==2.10.1",
+]
+
+[tool.uv.sources]
+anyio = { url = "https://patch.socket.dev/patch/pypi/anyio/4.9.0/b8344c8c-6d69-4d3e-95ad-3e25d3bcf4dc/9c174d23-0946-41ef-9621-05c97d763c28/anyio-4.9.0-py3-none-any.whl" }
+h11 = { url = "https://patch.socket.dev/patch/pypi/h11/0.14.0/7291a99b-607d-4c0d-b19a-2626ce3778db/93c32d7c-2601-4c8d-93b0-a2bae553145b/h11-0.14.0-py3-none-any.whl" }
+pyjwt = { url = "https://patch.socket.dev/patch/pypi/pyjwt/2.10.1/331a5b6e-fd38-4a18-b401-2153fb942091/e07e45c5-8af0-4d92-99c8-a53d05f45401/PyJWT-2.10.1-py3-none-any.whl" }
+
 [project.scripts]
 cai = "cai.cli:main"
 cai-replay = "tools.replay:main"
